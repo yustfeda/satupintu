@@ -1,0 +1,6 @@
+{
+  "name": "satupintu.click",
+  "description": "Satu pintu untuk semua tautan penting Anda dengan tampilan visual 4K responsif untuk Windows dan HP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
