@@ -32,8 +32,8 @@ export interface BackgroundAudioConfig {
 
 export const BACKGROUND_AUDIO: BackgroundAudioConfig = {
   mode: 'file',
-  src: '/media/samurai.mp3',
-  title: 'samurai.mp3',
+  src: '/media/samurai2.mp3',
+  title: 'samurai2.mp3',
   volume: 0.45,
   loop: true,
   autoStartOnFirstInteraction: true,
