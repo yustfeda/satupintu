@@ -41,9 +41,9 @@ export interface BackgroundConfig {
  * Rasio ideal: 16:9 (3840x2160 / 4K)
  */
 export const DESKTOP_BACKGROUND: BackgroundConfig = {
-  type: 'image',
-  src: 'public/media/video2.mp4',
-  poster: '/src/assets/images/satupintu_desktop_bg_1798517017066.jpg',
+  type: 'video',
+  src: '/media/video2.mp4',
+  poster: '/media/video2.mp4',
   alt: 'Gerbang monolit obsidian sinematik di atas perairan berkabut',
   objectPosition: '62% center',
   overlayOpacity: 0,
@@ -56,8 +56,8 @@ export const DESKTOP_BACKGROUND: BackgroundConfig = {
  */
 export const MOBILE_BACKGROUND: BackgroundConfig = {
   type: 'video',
-  src: 'public/media/video1.mp4',
-  poster: 'public/media/video1.mp4',
+  src: '/media/video1.mp4',
+  poster: '/media/video1.mp4',
   alt: 'Gerbang monolit obsidian vertikal dengan pantulan air di pegunungan berkabut',
   objectPosition: 'center 24%',
   overlayOpacity: 0,
