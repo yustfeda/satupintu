@@ -56,8 +56,8 @@ export const DESKTOP_BACKGROUND: BackgroundConfig = {
  */
 export const MOBILE_BACKGROUND: BackgroundConfig = {
   type: 'video',
-  src: '/media/yuta.mp4',
-  poster: '/media/yuta.mp4',
+  src: '/media/video.mp4',
+  poster: '/media/video.mp4',
   alt: 'Gerbang monolit obsidian vertikal dengan pantulan air di pegunungan berkabut',
   objectPosition: 'center 24%',
   overlayOpacity: 0,
