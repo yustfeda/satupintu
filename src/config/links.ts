@@ -2,9 +2,8 @@
  * ============================================================================
  * DAFTAR TAUTAN BAWAAN SATUPINTU.CLICK
  * ============================================================================
- * Anda dapat menambah/mengedit tautan langsung lewat tombol di website
- * (otomatis tersimpan di browser), atau mengganti daftar bawaan di file ini
- * agar langsung tampil untuk semua pengunjung baru.
+ * Anda dapat menambah/mengedit tautan langsung lewat halaman /adminlog,
+ * atau mengganti daftar bawaan di file ini.
  */
 
 export interface LinkItem {
@@ -12,6 +11,8 @@ export interface LinkItem {
   title: string;
   url: string;
   description?: string;
+  /** Logo kustom per tombol (URL gambar atau data URL hasil upload). Kosong = ikon pintu bawaan. */
+  iconUrl?: string;
   openInNewTab: boolean;
 }
 
@@ -81,6 +82,42 @@ export function normalizeUrl(raw: string): string | null {
   } catch {
     return null;
   }
+}
+
+/**
+ * Validasi URL logo tombol: hanya izinkan https/http, path lokal /...,
+ * atau gambar raster hasil upload (PNG/JPEG/WEBP/GIF). SVG data URL ditolak demi keamanan.
+ */
+export function sanitizeIconUrl(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const trimmed = raw.trim();
+  if (!trimmed) return undefined;
+
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(trimmed)) {
+    const compact = trimmed.replace(/\s+/g, '');
+    if (
+      !/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(compact) ||
+      compact.length > 450_000
+    ) {
+      return undefined;
+    }
+    return compact;
+  }
+
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return trimmed.slice(0, 500);
+  }
+
+  if (/^https?:\/\//i.test(trimmed)) {
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.toString().slice(0, 500);
+    } catch {
+      return undefined;
+    }
+  }
+
+  return undefined;
 }
 
 /**

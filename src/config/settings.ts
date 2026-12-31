@@ -15,9 +15,11 @@ export interface SiteSettings {
   buttonStyle: ButtonStyle;
   /** Ukuran logo Satupintu.Klik utama */
   logoSize: LogoSize;
-  /** Tampilkan domain/URL kecil di bawah judul link */
+  /** Tampilkan deskripsi singkat di bawah nama tombol */
+  showDescription: boolean;
+  /** Tampilkan domain/URL kecil bila tidak ada deskripsi */
   showUrlPreview: boolean;
-  /** Tampilkan ikon pintu pada setiap link */
+  /** Tampilkan ikon pada setiap tombol link */
   showDoorIcon: boolean;
   /** Tampilkan tombol kontrol musik di pojok kanan atas */
   showMusicButton: boolean;
@@ -38,7 +40,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   footerText: '© 2026 satupintu.click',
   linkPosition: 'top-left',
   buttonStyle: 'glass-dark',
-  logoSize: 'lg',
+  logoSize: 'md',
+  showDescription: true,
   showUrlPreview: true,
   showDoorIcon: true,
   showMusicButton: true,
@@ -118,6 +121,10 @@ export function sanitizeSiteSettings(raw: unknown): SiteSettings {
     linkPosition,
     buttonStyle,
     logoSize,
+    showDescription:
+      typeof obj.showDescription === 'boolean'
+        ? obj.showDescription
+        : DEFAULT_SITE_SETTINGS.showDescription,
     showUrlPreview:
       typeof obj.showUrlPreview === 'boolean'
         ? obj.showUrlPreview

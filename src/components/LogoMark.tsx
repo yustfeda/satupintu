@@ -63,9 +63,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 
   const heightClass =
     size === 'lg'
-      ? 'h-12 sm:h-16 lg:h-[4.75rem]'
+      ? 'h-10 sm:h-12 lg:h-14'
       : size === 'md'
-        ? 'h-10 sm:h-12'
+        ? 'h-8 sm:h-10 lg:h-11'
         : 'h-7 sm:h-8';
 
   if (failed) {

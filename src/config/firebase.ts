@@ -26,9 +26,10 @@ export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const rtdb = getDatabase(app);
 
-/** Node utama tempat daftar tautan & pengaturan tampilan satupintu.click disimpan */
+/** Node utama tempat daftar tautan, pengaturan tampilan, & versi perubahan disimpan */
 export const LINKS_DB_PATH = 'satupintu/links';
 export const SETTINGS_DB_PATH = 'satupintu/settings';
+export const META_DB_PATH = 'satupintu/meta';
 
 /**
  * Rekomendasi Rules Firebase Realtime Database:
