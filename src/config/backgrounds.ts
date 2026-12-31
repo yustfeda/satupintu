@@ -42,8 +42,8 @@ export interface BackgroundConfig {
  */
 export const DESKTOP_BACKGROUND: BackgroundConfig = {
   type: 'video',
-  src: '/media/genshin.mp4',
-  poster: '/media/genshin.mp4',
+  src: '/media/video3.mp4',
+  poster: '/media/video3.mp4',
   alt: 'Gerbang monolit obsidian sinematik di atas perairan berkabut',
   objectPosition: '62% center',
   overlayOpacity: 0,
