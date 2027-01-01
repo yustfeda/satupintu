@@ -56,8 +56,8 @@ export const DESKTOP_BACKGROUND: BackgroundConfig = {
  */
 export const MOBILE_BACKGROUND: BackgroundConfig = {
   type: 'video',
-  src: '/media/genshin.mp4',
-  poster: '/media/genshin.mp4',
+  src: '/media/horse.mp4',
+  poster: '/media/horse.mp4',
   alt: 'Gerbang monolit obsidian vertikal dengan pantulan air di pegunungan berkabut',
   objectPosition: 'center 24%',
   overlayOpacity: 0,

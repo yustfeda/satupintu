@@ -32,8 +32,8 @@ export interface BackgroundAudioConfig {
 
 export const BACKGROUND_AUDIO: BackgroundAudioConfig = {
   mode: 'file',
-  src: '/media/kingdom.mp3',
-  title: 'kingdom.mp3',
+  src: '/media/Feast of the Wanderer.mp3',
+  title: 'Feast of the Wanderer.mp3',
   volume: 0.45,
   loop: true,
   autoStartOnFirstInteraction: true,
